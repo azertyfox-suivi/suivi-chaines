@@ -282,7 +282,8 @@ function model(){
    posts.push({acc:'buf-'+p.channelId,plat:p.channelService,key,story,st:sent?'sent':p.status==='error'?'error':'scheduled',at:new Date(p.sentAt||p.dueAt||p.createdAt),...(has?{v:m.views??null,l:m.reactions??m.likes??null,c:m.comments??null,s:m.shares??null,f:m.follows??null}:{})})}}
  for(const[id,a]of Object.entries(D.accounts))if(a.manual)acc.push({id,name:a.name,plat:String(a.plat||'').toLowerCase(),tool:a.tool||'À la main',fol:a.followers??null,man:true});
  for(const p of posts){const x=D.live[p.acc]?.posts?.[p.key];if(!x)continue;p.st='sent';for(const m of'vlcs')if(x[m]!=null)p[m]=Math.max(p[m]??0,x[m]);p.url=x.url||p.url}
- if(APPLI)for(const p of posts)if((p.st==='scheduled'||p.st==='check')&&p.at&&p.at<Date.now())p.st=Date.now()-p.at<864e5?'pass':'check';
+ /* L'heure de sortie est passée : « En cours » 30 min, puis publié sans attendre le relevé. Si un relevé fait au moins 15 min après la sortie n'a pas trouvé la vidéo, elle reste « En cours », puis « À vérifier » au bout de 2 h. */
+ for(const p of posts)if(/^(scheduled|check|pass)$/.test(p.st)&&p.at&&p.at<=Date.now()){const d=Date.now()-p.at,r=+new Date(D.live[p.acc]?.at||0)-p.at;p.st=r>72e5||d>=864e5?'check':d<18e5||r>=9e5?'pass':'sent'}
  for(const a of acc){const f=D.live[a.id]?.f;if(f!=null){a.fol=f;a.auto=true}}
  const ord={youtube:0,instagram:1,tiktok:2};acc.sort((a,b)=>!!a.man-!!b.man||(ord[a.plat]??9)-(ord[b.plat]??9)||a.id.localeCompare(b.id));
  const sum=(ps,m)=>{const x=ps.map(p=>p[m]).filter(n=>n!=null);return x.length?x.reduce((a,b)=>a+b,0):null};
@@ -329,7 +330,7 @@ function cal(){const A=M.acc.filter(a=>!a.man),auj=lundi(new Date),t=day(shift(0
 $('sems').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.l)sem=new Date(+b.dataset.l);else if(b.id==='auj'){sem=lundi(new Date);mois=versMois(sem)}
  else{mois=new Date(mois.getFullYear(),mois.getMonth()+(b.id==='mav'?-1:1),1);const s=semaines(mois),a=+lundi(new Date);sem=s.find(l=>+l===a)||s[0]}
- const id=b.id,l=b.dataset.l;cal();(l?$('sem').querySelector(`[data-l="${l}"]`):$(id))?.focus({preventScroll:true})};const LAB={sent:'Publié',scheduled:'Prévu',error:'Échec',check:'À vérifier',pass:'Prochain relevé'};
+ const id=b.id,l=b.dataset.l;cal();(l?$('sem').querySelector(`[data-l="${l}"]`):$(id))?.focus({preventScroll:true})};const LAB={sent:'Publié',scheduled:'Prévu',error:'Échec',check:'À vérifier',pass:'En cours'};
 /* Images : thumbs/<clé>.jpg (r-041, fox-1…). Un épisode sans image s'affiche simplement sans. */
 const noPic=new Set;
 $('ep').addEventListener('error',e=>{const b=e.target.closest?.('.pic');if(b){noPic.add(b.dataset.pic);b.remove()}},true);
@@ -608,6 +609,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-edit],[dat
 $('q').oninput=$('fst').onchange=$('sort').onchange=()=>episodes();$('metric').onchange=()=>chart();$('refresh').onclick=()=>load(true);
 let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;cal();chart()}});
 setInterval(()=>{if(!document.hidden&&!$('dlg').open)load()},9e5);
+/* Chaque minute : réaffiche la page si une sortie vient de changer d'état. */
+setInterval(()=>{if(!M||document.hidden||$('dlg').open)return;const s=m=>m.posts.map(p=>p.st).join();if(s(model())!==s(M))render()},6e4);
 
 /* Copie courte de Buffer et Metricool, sans texte complet ni information personnelle. */
 function court(k){const g=(o,...c)=>Object.fromEntries(c.filter(x=>o?.[x]!=null).map(x=>[x,o[x]])),tx=s=>{s=String(s||'');const m=s.match(/\bR-\d{3}\b|Inspecteur Fox,? (?:dossier|[ée]pisode) \d+/i);return s.split('\n')[0].slice(0,200)+(m?'\n'+m[0]:'')};
