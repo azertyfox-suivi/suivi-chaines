@@ -331,6 +331,7 @@ const Z=[[1,7,'Qui suis-je ?','Fox raconte des dossiers. Quelqu\'un lui écrit,
 [83,91,'Qui vide la malle ?','Les pages partent à la poubelle. Les premiers monstres reviennent demander de l\'aide.','CAM<span>ILLE</span>',''],
 [92,100,'Qui nous a inventés ?','La dernière ligne droite, jusqu\'à celle qui a tapé la première lettre.','<span>CAM</span>ILLE','nuit']];
 const dessin=n=>{start(n);S[n]();return `<svg viewBox="0 0 160 110" style="background:${BG}" aria-hidden="true">${o}</svg>`};
+const SUIVI={programme:15,fabrication:15,texte:16,aValider:[16,24,64]};
 /* Livres 2 a 10. Une case = "titre|legende|scene|resolu". Scene = decor puis elements nom@x,y,taille ; ~ devant = efface ; "bulle" ; =texte ; _ vaut une espace. */
 const BGS={
 v(){sol(100)},
@@ -1520,4 +1521,4 @@ Alors, parole d'inspecteur Fox, si vous trouvez un pot à votre nom, ne l'arrose
 const eps=[...T.map((x,i)=>({n:i+1,t:x[0],d:x[1],fam:'Histoire principale',ok:!!x[3]})),...LIV.map((x,i)=>({n:i+101,t:x[0],d:x[1],fam:x[3].startsWith('Dossier long')?'Dossier long':x[3],long:x[3],ok:!!x[4]}))];
 for(const k in TX)eps[k-1].tx=TX[k];
 const vu={};
-return{eps,livres:LV.map(x=>x[0].replace(/^Livre \d+\s:\s/,'')),saisons:Z.map(z=>[z[0],z[1],z[2]]),inconnus:INC,dessin:n=>vu[n]||=n<101?dessin(n):scene(LIV[n-101][2],n)}})();
+return{eps,ecrits:[...new Set([...Array(SUIVI.texte).keys()].map(i=>i+1).concat(SUIVI.aValider))],livres:LV.map(x=>x[0].replace(/^Livre \d+\s:\s/,'')),saisons:Z.map(z=>[z[0],z[1],z[2]]),inconnus:INC,dessin:n=>vu[n]||=n<101?dessin(n):scene(LIV[n-101][2],n)}})();
