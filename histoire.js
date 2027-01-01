@@ -331,7 +331,7 @@ const Z=[[1,7,'Qui suis-je ?','Fox raconte des dossiers. Quelqu\'un lui écrit,
 [83,91,'Qui vide la malle ?','Les pages partent à la poubelle. Les premiers monstres reviennent demander de l\'aide.','CAM<span>ILLE</span>',''],
 [92,100,'Qui nous a inventés ?','La dernière ligne droite, jusqu\'à celle qui a tapé la première lettre.','<span>CAM</span>ILLE','nuit']];
 const dessin=n=>{start(n);S[n]();return `<svg viewBox="0 0 160 110" style="background:${BG}" aria-hidden="true">${o}</svg>`};
-const SUIVI={programme:15,fabrication:15,texte:16,aValider:[16,24,64]};
+const SUIVI={programme:15,fabrication:16,texte:16,aValider:[24,64]};
 /* Livres 2 a 10. Une case = "titre|legende|scene|resolu". Scene = decor puis elements nom@x,y,taille ; ~ devant = efface ; "bulle" ; =texte ; _ vaut une espace. */
 const BGS={
 v(){sol(100)},
