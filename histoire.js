@@ -71,9 +71,9 @@ const S={
 11(){r(8,40,144,62,'#cfe6ee',1.4);h(8,40,144,62,9);for(let x=26;x<146;x+=19){l([[x,102],[x+j(8),78],[x+j(14),58]],3.4);e(x+j(10),55,3.6,4,'#fff',.8)}r(72,86,18,9,YL);F(24,42,.5)},
 12(){p('0,0 34,0 22,60 0,84','#a3231a',1);p('160,0 126,0 138,60 160,84','#a3231a',1);dents(80,62,58,24);l('6,96 154,96',1.4);F(80,106,.4,'d')},
 13(){l('0,14 160,14',2);r(16,24,24,20,'#9db7d8',1.4);l('28,24 28,44',1);givre(112,82,1);F(42,90,.8);r(10,74,140,6,'#a8794a',1);[24,48,72,96,120,140].forEach(x=>e(x,73,7,2,'#fff',.8));l('24,80 24,106',2);l('136,80 136,106',2)},
-14(){[8,56].forEach(x=>{r(x,42,42,54,'#fff');e(x+21,68,14,14,'#cfe6ee',1.4)});r(104,32,50,64,'#fff',1.6);e(129,64,18,18,'#444',1.6);[[92,44],[84,66],[96,90],[120,100]].forEach(([x,y])=>{l([[126,64],[(126+x)/2+4,(64+y)/2-8],[x,y]],5,'#7d8a99');e(x,y,3.4,3.4,'#fff',.8)});F(38,104,.62);sol(98)},
-15(){l('4,40 80,4 156,40',1.4);l('80,4 80,20',.8);l('100,96 96,60 104,36',6,'#6b4a2f');l('100,60 126,50 136,62',3,'#6b4a2f');p('130,62 146,62 143,76 133,76','#9aa0aa');b('88,40 86,16 104,8 122,18 118,42',"#5f8a4c",1);e(98,32,1.6,1.8,'#111',0);e(110,32,1.6,1.8,'#111',0);l('98,39 104,41 110,38',1);[14,36,58,80].forEach(x=>{p([[x-7,86],[x+7,86],[x+5,98],[x-5,98]],RX);l([[x,86],[x,76]],2);e(x,73,4,4,'#fff',.8);[-3,0,3].forEach(a=>l([[x+a,70],[x+a*1.6,64]],1.2))});sol(99)},
-16(){N();lampe(120,54);F(70,104,.95);D(80,84,110);Pg(108,76,.6,'E');t(24,32,'?',20,'#8d93a0');t(142,40,'?',14,'#8d93a0')},
+14(){N();lampe(120,54);F(70,104,.95);D(80,84,110);Pg(108,76,.6,'E');t(24,32,'?',20,'#8d93a0');t(142,40,'?',14,'#8d93a0')},
+15(){N();l('2,16 158,16',2);[10,26,42,122,138,152].forEach((x,i)=>{l([[x,16],[x,22]],.9);b([[x-7,26],[x,21],[x+7,26],[x+8,70+i%3*4],[x-8,70+i%3*4]],['#4b525e','#5a4636','#3a414d'][i%3],1);r(x-2,40,5,7,'#efd9b0',.5,'#1b1b1b')});b('64,104 60,60 62,38 82,30 102,38 104,60 100,104 90,98 82,103 74,98','#6b4a2f',1.5);l('64,42 50,62 44,88',6,'#6b4a2f');l('100,42 114,62 118,90',6,'#6b4a2f');l('82,34 82,98',.8);b('66,22 72,8 92,8 98,22','#3a332c',1.2);l('58,23 106,23',3,'#3a332c');e(77,40,4,3.6,'#fff',1,'#0c0d10');e(88,40,4,3.6,'#fff',1,'#0c0d10');l('81,40 84,40',1,'#0c0d10');F(24,106,.62,'s');l('2,106 158,106',.8)},
+16(){N();r(104,8,44,36,'#3a414d',1.4);l('126,8 126,44',1);e(138,18,5,5,'#f6f2e9',.6);spec(70,92,1.15,'#4b525e');l('82,58 96,68 100,76',4,'#4b525e');r(84,80,56,16,'#a8794a',1.2,'#0c0d10');for(let x=91;x<138;x+=8)l([[x,80],[x,96]],.8,'#0c0d10');e(122,76,6,5.4,'#f3c9d2',.8,'#0c0d10');b('86,82 92,74 112,75 116,82','#cfe6ee',.8,'#0c0d10');r(14,20,16,24,'#fff',1.1,'#0c0d10');l('27,20 27,10',1.4);for(let i=0;i<3;i++)l([[18,26+i*3],[26,26+i*3]],.7,'#0c0d10');e(18,39,1.4,1.4,RX,0);l('36,24 40,30 36,36',1);l('42,20 48,30 42,40',1);F(24,106,.72,'s');l('2,106 158,106',.8)},
 17(){N();lampe(122,54);r(62,36,34,48,'#6b4a2f',1.4);h(64,38,30,44,5);D(80,84,110);Pg(100,78,.4);F(26,104,.95,'s')},
 18(){N();r(38,56,84,34,'#555b66',1.4);r(48,62,34,14,'#111');t(65,73,'demain',8,RX);e(102,70,8,8,'#222',1);l('44,46 116,46',5);l('48,46 50,56',2);l('112,46 110,56',2);e(114,84,2.4,2.4,RX,.6)},
 19(){N();b('14,78 24,58 46,54 60,32 112,32 128,54 146,60 148,80',"#4b525e",1.4);p('64,38 84,38 84,54 54,54','#9db7d8');p('90,38 109,38 120,54 90,54','#9db7d8');F(104,86,.58,'s');p('86,54 130,54 130,80 86,80','#4b525e',0);e(42,82,10,10,'#111',1.4);e(120,82,10,10,'#111',1.4);l('4,94 156,94',1)},
@@ -81,7 +81,7 @@ const S={
 21(){N();lune(20,18);b('48,64 80,56 112,64 80,72','#0c0d10',1.4);p('48,66 112,66 106,100 54,100','#777c85');h(56,72,48,26,7);l('50,64 50,26',2);l('110,64 110,26',2);p('42,28 118,28 80,10','#6b4a2f');e(80,42,4.4,4.4,YL,1);l('72,54 73,48',1);l('88,54 87,48',1);F(134,104,.7,'s')},
 22(){N();r(34,8,92,92,'#4b525e',2);r(48,16,64,74,'#cfd9e2',1.2);op(.75,()=>F(80,92,.95,'n',[[-14,24],[18,56]]));r(132,40,9,22,'#9aa0aa');e(136,46,2,2,YL,.6);t(136,60,'?',9,'#111');F(48,106,.6,'s')},
 23(){N();r(40,8,86,74,'#c79a3a',2);r(47,15,72,60,'#efe3c8',1,'#0c0d10');F(86,76,.8);l('112,96 104,72 97,56',5,NOIR);F(126,106,.8,'s',[[-24,48],[14,24]])},
-24(){A(104,22,.95,4);F(56,100,.78);F(24,100,.7,'s');D(48,84,84);r(60,68,16,16,'#fff');for(let i=0;i<3;i++)l([[64,72+i*3],[72,72+i*3]],.7);l('62,68 58,58',1)},
+24(){[8,56].forEach(x=>{r(x,42,42,54,'#fff');e(x+21,68,14,14,'#cfe6ee',1.4)});r(104,32,50,64,'#fff',1.6);e(129,64,18,18,'#444',1.6);[[92,44],[84,66],[96,90],[120,100]].forEach(([x,y])=>{l([[126,64],[(126+x)/2+4,(64+y)/2-8],[x,y]],5,'#7d8a99');e(x,y,3.4,3.4,'#fff',.8)});F(38,104,.62);sol(98)},
 25(){N();r(22,6,116,46,'#f6f2e9',1.4);for(let k=0;k<3;k++)for(let i=0;i<8;i++){p([[24+i*15,24+k*6],[34+i*15,24+k*6],[34+i*15,28+k*6],[24+i*15,28+k*6]],'#888',.4,'#1b1b1b')}for(let k=0;k<3;k++)for(let i=0;i<7-k;i++)b([[14+k*10+i*21,78+k*13],[16+k*10+i*21,64+k*13],[28+k*10+i*21,64+k*13],[30+k*10+i*21,78+k*13]],'#a3231a',.9);e(90,68,6,7,'#0c0d10',1)},
 26(){[36,66,96].forEach(y=>l([[8,y],[152,y]],1.6));e(24,25,8,9,'#c79a3a');e(21,14,3,3,'#c79a3a');e(28,14,3,3,'#c79a3a');p('46,34 60,34 53,18',RX);r(74,22,16,13,'#fff');e(116,28,7,7,'#cfe6ee');e(22,58,7,7,RX);l('40,64 48,48 56,64',1.4);H(80,96,.9,'#d8cdb8');o+='<rect x="106" y="46" width="38" height="18" fill="none" stroke="#1b1b1b" stroke-dasharray="3 3"/>';W(24,92,.01);t(125,58,'?',12);r(120,78,14,17,'#fff')},
 27(){A(112,24,.95,20);l('4,28 20,34',.7);[[84,28,-14],[94,46,8],[78,56,20]].forEach(([x,y,a])=>{o+=`<g transform="rotate(${a} ${x} ${y})">`;Pg(x,y,.55);o+='</g>'});F(48,102,.95,'n',[[-14,24],[18,40]]);b('10,106 30,102 80,104 60,109',"#444",.4)},
@@ -121,7 +121,7 @@ const S={
 61(){N();lampe(126,52);F(70,104,1,'s',[[-14,24],[16,34]]);D(80,84,120);Pg(100,76,.6);[[100,96,5],[108,102,3],[92,104,4]].forEach(([x,y,s])=>e(x,y,s,s,'#0c0d10',.6));l('82,72 96,74',2)},
 62(){op(.35,()=>F(48,100,1,'s'));F(110,100,.95,'n',[[-12,32],[12,32]]);Pg(110,72,.8);bul(76,16,112,17,'Il était une fois, toi.',10);sol(101)},
 63(){r(44,58,72,38,RX,1.6);p('44,58 116,58 122,30 50,28','#8a5f37',1.4);l('80,58 80,46',1.4);p('72,46 88,46 80,30','#fff');e(80,27,3.6,4,'#fff');l('116,78 128,78 128,70',1.8);[[26,34],[18,58],[138,26]].forEach(([x,y])=>{e(x,y,3,2.4,'#111',0);l([[x+3,y],[x+3,y-12]],1.2)});o+='<circle cx="140" cy="50" r="4" fill="none" stroke="#1b1b1b" stroke-dasharray="2 2"/>'},
-64(){etag(4,4,152,80);H(80,96,.95,'#777c85','#fff');D(80,82,80);p('62,80 80,76 98,80 98,68 80,64 62,68','#fff');l('80,64 80,76',.8);b('72,58 80,60 88,58 80,72','#eee',.8)},
+64(){l('4,40 80,4 156,40',1.4);l('80,4 80,20',.8);l('100,96 96,60 104,36',6,'#6b4a2f');l('100,60 126,50 136,62',3,'#6b4a2f');p('130,62 146,62 143,76 133,76','#9aa0aa');b('88,40 86,16 104,8 122,18 118,42',"#5f8a4c",1);e(98,32,1.6,1.8,'#111',0);e(110,32,1.6,1.8,'#111',0);l('98,39 104,41 110,38',1);[14,36,58,80].forEach(x=>{p([[x-7,86],[x+7,86],[x+5,98],[x-5,98]],RX);l([[x,86],[x,76]],2);e(x,73,4,4,'#fff',.8);[-3,0,3].forEach(a=>l([[x+a,70],[x+a*1.6,64]],1.2))});sol(99)},
 65(){op(.18,()=>etag(4,4,152,80));F(80,102,1);o+='<path d="M82 0H160V110H92Q70 80 88 50Q78 20 82 0Z" fill="#fff"/>';l('88,102 98,92',.4);l('90,64 100,60',.4)},
 69(){p('36,30 124,26 126,84 38,88','#efd9b0',1.6);l('36,30 82,62 124,26',1.2);e(82,60,7,7,'#a3231a');t(82,82,'pour Fox',11);[[14,20],[136,92],[16,92]].forEach(([x,y])=>r(x-8,y-6,18,12,'#fff',.8))},
 71(){N();r(48,-6,66,122,'#f6f2e9',2.4);F(80,104,1.15,'n',[[-19,48],[19,48]]);t(24,58,'vous',13,YL)},
@@ -231,17 +231,17 @@ La Vitrine|Recomptez les mannequins. Fox perd son reflet.|C
 Le Fond|Une piscine sans fond. Fox perd ses couleurs.|O
 Le Souffleur|Une bouche connaît son texte. Fox perd sa voix.|N
 L'Invité|Cinq au refuge, six assiettes.|T
-La Laverie|Du linge en trop, encore tiède.|
-Le Jardinier|Il a préparé un pot à la taille de Fox.|
 Votre dossier|Raconte : ce n'était pas un ordre, c'était une prière.|E
-La Chaise vide|Fox a disparu. « Il n'est pas là, ce soir. »|C
+Le Vestiaire|Fox a disparu. Un manteau sans personne porte ses lunettes.|
+Le Babyphone|Une voix endort le bébé. Les parents vivent seuls avec lui.|
+La Phrase|Sur la machine, trois mots qu'il n'a pas tapés : « Il est rentré. »|C
 Le Répondeur|Des messages de lui-même, enregistrés demain.|
 Le Passager|Il y a toujours quelqu'un à l'arrière.|
 Le Facteur|Une cassette, avec la voix de Fox.|H
 Le Puits|On jette une pièce. Quelqu'un la relance.||1
 L'Ascenseur|Dans le miroir, le reflet de Fox.|A
 Le Musée|Fox est dans le tableau. Il plonge la main et le ramène.|M
-Le Babyphone|Derrière eux, la porte est entrouverte. Personne ne le voit.|
+La Laverie|Du linge en trop, encore tiède. Au bureau, la porte est entrouverte.|
 L'Ombre sans maître|Fox a perdu la sienne. Elle propose de la remplacer.|
 Le Brocanteur|Il vend ce que vous avez perdu enfant.|
 Le Terrier|Un courant d'air. Fox découvre enfin la porte ouverte.|B
@@ -281,7 +281,7 @@ Le Reflet en avance|Il bouge une seconde avant lui.|
 La Tache d'encre|Il recopiait tout, avec sa propre encre.|I
 Le Pardon|Fox lui raconte son histoire à son tour.|E
 La Boîte à musique|Il manque la dernière note.|
-Le Dernier Abonné|Il revient lire depuis cent ans.|
+Le Jardinier|Il a préparé un pot à la taille de Fox.|
 Le Blanc|Ce n'est pas un monstre. C'est l'oubli.|R
 Dossier d'agent|Le premier dossier d'un spectateur.|
 Dossier d'agent|Une idée venue des commentaires.|
@@ -319,8 +319,8 @@ Le Locataire|Elle jette les pages. Elle ne voit pas Fox.|L
 La Dernière Page|De l'encre pour une seule lettre.|
 Camille|Elle lit la première page. « Dossier numéro zéro. Résolu. »|E|1`.split('\n').map(x=>x.split('|'));
 const Z=[[1,7,'Qui suis-je ?','Fox raconte des dossiers. Quelqu\'un lui écrit, lettre après lettre.','AZERTY FOX',''],
-[8,16,'Pourquoi je m\'efface ?','Il perd un morceau de lui à chaque enquête. Il n\'existe que si on le raconte.','RACONTE',''],
-[17,23,'Le Shadow Fox prend sa place','Fox a disparu pendant toute la saison. Son double noir s\'assoit dans sa chaise.','CHAM<span>BRE</span>','nuit'],
+[8,14,'Pourquoi je m\'efface ?','Il perd un morceau de lui à chaque enquête. Il n\'existe que si on le raconte.','RACONTE',''],
+[15,23,'Le Shadow Fox prend sa place','Fox a disparu pendant toute la saison. Son double noir s\'assoit dans sa chaise.','CHAM<span>BRE</span>','nuit'],
 [24,31,'Où était Fox ?','Fox est revenu. Derrière lui, la porte blindée s\'ouvre un peu plus à chaque épisode.','<span>CHAM</span>BRE',''],
 [32,39,'Qu\'y a-t-il derrière la porte ?','Il raconte en marchant dans les couloirs de la Fondation. Son bureau n\'était pas un bureau.','GREN<span>IER</span>',''],
 [40,48,'Trente ans avant la Fondation','Plus de bureau : Fox va lui-même sur les enquêtes. Les années passent, il ne vieillit pas, et la Fondation finit par le repérer.','<span>GREN</span>IER','passe'],
@@ -1495,8 +1495,8 @@ J'ai demandé : « Comment on passe de lui à toi ? » Il a dit : « Une histoir
 La petite place noire, sur son cœur, c'est pour lui. Il la garde depuis le début.
 Je suis rentré. J'ai regardé dans le trou, sur ma chaise. Tout au fond, le renard noir était assis. La première fois, une étoile s'était allumée dans sa fourrure. Une seule. Ce soir, il y en a une deuxième.
 Alors racontez une histoire à quelqu'un, avant qu'il s'endorme. Éteignez la lampe, et regardez dehors. S'il y a une étoile de plus, c'est la vôtre. Dossier non résolu.`,
-14:`Dans cette laverie, une machine tourne depuis onze ans. Personne n'a jamais osé l'ouvrir.
-Elle est tout au fond, à gauche. Dans le dossier quatorze, je l'ai entourée en rouge.
+24:`Dans cette laverie, une machine tourne depuis onze ans. Personne n'a jamais osé l'ouvrir.
+Elle est tout au fond, à gauche. Dans le dossier vingt-quatre, je l'ai entourée en rouge.
 Laverie des Tanneurs. Ouverte jour et nuit. Mais les habitués ne restent jamais après minuit.
 Parce qu'après minuit, on retrouve du linge en trop dans son panier. Propre. Plié. Et encore tiède.
 J'avais lavé une écharpe. J'ai ressorti un manteau d'enfant. Sur l'étiquette, quelqu'un avait cousu : inspecteur Fox.
@@ -1506,11 +1506,11 @@ Des manches. Des dizaines de manches, nouées les unes aux autres. Et au bout de
 J'ai posé mon écharpe par terre. Elle l'a enfilée, tout doucement. Et elle est rentrée dans sa machine.
 Au matin, la machine tournait encore. Derrière le hublot, mon écharpe me faisait signe.
 Ce soir, regardez dans votre panier. S'il y a un vêtement qui n'est à personne, dites-moi lequel. Mais ne l'essayez pas. Dossier non résolu.`,
-15:`Dans cette serre, rien n'a été arrosé depuis vingt ans. Et tout pousse.
-J'avais rangé une graine dans le dossier quinze. Ce matin, le dossier était plus épais.
+64:`Dans cette serre, rien n'a été arrosé depuis vingt ans. Et tout pousse.
+J'avais rangé une graine dans le dossier soixante-quatre. Ce matin, le dossier était plus épais.
 Les serres de Montclair. Le jardinier a disparu un soir d'hiver. On n'a retrouvé que ses bottes, pleines de terre.
 Depuis, les voisins trouvent des pots devant leur porte. Avec leur prénom, écrit au crayon sur une petite étiquette.
-Dans le mien, quelque chose poussait déjà. C'était petit, et roux, comme je l'étais avant. Une oreille de renard.
+Dans le mien, quelque chose poussait déjà. C'était petit, et roux, comme moi. Une oreille de renard.
 Au fond de la serre, un arbre s'est baissé pour passer sous la verrière.
 Des racines à la place des jambes. Un arrosoir à la place de la main. Et un visage d'écorce, très patient.
 Autour de lui, des centaines de pots. Dans chacun, une main ouverte. Elles se sont tournées vers moi, comme vers le soleil.
