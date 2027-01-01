@@ -44,8 +44,6 @@ th,td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-alig
 td small,th small{display:block;color:var(--mut);font-size:13px}th small{color:var(--ink);overflow-wrap:anywhere}#eph th{vertical-align:top}.vid{display:flex;gap:14px;align-items:flex-start}td .pic{flex:none;padding:0;border:0;line-height:0;border-radius:6px;overflow:hidden}.pic img{width:72px;height:128px;object-fit:cover;background:var(--soft)}#big{width:fit-content;max-width:min(340px,calc(100vw - 32px));text-align:center}#big img{display:block;height:min(70vh,480px);margin:0 auto 12px;border-radius:6px}@media(min-width:721px){.solo{display:none!important}}td button{min-height:44px;padding:6px 12px;font-size:14px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
 .bar{height:8px;border-radius:0 4px 4px 0;margin-top:6px}
-/* choix de la chaîne au-dessus des chiffres */
-.qui{position:relative;display:inline-block;max-width:100%;margin-top:20px}.qui+.figs{margin-top:10px}.qui select{appearance:none;-webkit-appearance:none;width:auto;max-width:100%;background:transparent;color:inherit;border:0;border-bottom:2px solid currentColor;border-radius:0;padding:8px 34px 8px 0;font-weight:700;font-size:17px;text-overflow:ellipsis;cursor:pointer}.qui::after{content:"";position:absolute;right:8px;top:50%;width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}.qui select:focus-visible{outline:2px solid currentColor;outline-offset:4px}.qui option{background:var(--bg);color:var(--ink);font-weight:500}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tools label{display:flex;align-items:center;gap:8px;font-size:14px}.tools select,.tools input{width:auto}
 .ok::before{content:"✓ "}.ko{font-weight:700}.ko::before{content:"! "}
 #plot{position:relative;margin-top:16px}svg{display:block;width:100%;height:300px;touch-action:pan-y}.evb{font-size:18px;font-weight:600}.evb:empty{display:none}.seg{display:flex}.seg button:first-child{border-radius:6px 0 0 6px}.seg button+button{border-radius:0;border-left:0}.seg button:last-child{border-radius:0 6px 6px 0}#tip .dot{width:8px;height:8px;margin-right:6px}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}#evtab th small{color:var(--mut)}#evtab th{vertical-align:top}
@@ -191,8 +189,7 @@ function demarrage(){if(document.getElementById('go'))return;
 <header>
  <div class="top"><h1 id="h">Suivi des chaînes</h1><div class="tools" style="margin:0"><button id="app" hidden>Installer l'application</button><button id="refresh">Actualiser</button></div></div>
  <p id="next">Lecture de tes comptes…</p>
- <div class="qui"><select id="qui" aria-label="Chaîne affichée"><option value="">Toutes les chaînes</select></div>
- <div class="figs" id="figs" aria-live="polite"></div>
+ <div class="figs" id="figs"></div>
  <button id="mini" hidden></button>
  <div id="sems" hidden><div class="mo"><button id="mav" aria-label="Mois précédent">‹</button><b id="mois" aria-live="polite"></b><button id="map" aria-label="Mois suivant">›</button><button id="auj">Aujourd'hui</button></div><div id="sem"></div></div>
  <div class="cal" id="cal"></div>
@@ -297,19 +294,13 @@ function model(){
 let M;
 
 /* ---------- affichage ---------- */
-/* Ligne des chiffres : toutes les chaînes, ou celle choisie dans le menu. */
-function chiffres(){const A=M.acc,s=$('qui'),o='<option value="">Toutes les chaînes</option>'+A.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}, ${esc(PL[a.plat]||a.plat)}</option>`).join('');
- if(s.dataset.o!==o){const v=s.value;s.innerHTML=o;s.dataset.o=o;s.value=A.some(a=>a.id===v)?v:''}
- const a=A.find(a=>a.id===s.value),q=a?[a]:A,kn=A.filter(a=>a.fol!=null).length;
- $('figs').innerHTML=[['Vues','v'],['Likes','l'],['Partages','s'],['Commentaires','c'],['Abonnés','fol']].map(([l,m])=>{const v=M.sum(q,m),t=a?v==null?'Non communiqué':'':m==='fol'&&A.length&&kn<A.length?`Nombre à saisir pour ${A.length-kn} compte${A.length-kn>1?'s':''}`:'';return`<div><b>${nf(v)}</b><span>${l}</span>${t?`<small>${t}</small>`:''}</div>`}).join('')}
-$('qui').onchange=()=>{if(M)chiffres()};
 function render(){
  M=model();const{acc,posts,list,sum}=M,ser=list.filter(e=>e.series!=='Autres publications'),pub=ser.filter(e=>e.ps.some(p=>p.st==='sent')),any=raw.buf||raw.met;
  $('h').textContent=any?`${pub.length} épisode${pub.length>1?'s':''} publié${pub.length>1?'s':''} sur ${ser.length}`:'Suivi des chaînes';
  const nx=posts.filter(p=>p.st==='scheduled').sort((a,b)=>a.at-b.at)[0];
  if(any)$('next').textContent=nx?`Prochaine sortie : « ${list.find(e=>e.k===nx.key).name} », ${when(nx.at)}, sur ${posts.filter(p=>p.st==='scheduled'&&+p.at===+nx.at).map(p=>PL[p.plat]+' '+(acc.find(a=>a.id===p.acc)?.name||'')).join(' et ')}.`:'Aucune sortie programmée.';
- const tot=m=>sum(acc,m);
- chiffres();
+ const kn=acc.filter(a=>a.fol!=null).length,tot=m=>sum(acc,m);
+ $('figs').innerHTML=[['Vues',tot('v')],['Likes',tot('l')],['Partages',tot('s')],['Commentaires',tot('c')],['Abonnés',tot('fol'),acc.length&&kn<acc.length?`Nombre à saisir pour ${acc.length-kn} compte${acc.length-kn>1?'s':''}`:'']].map(([l,v,s])=>`<div><b>${nf(v)}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`).join('');
  if(raw.buf&&raw.met)$('names').innerHTML=acc.map(a=>{const ok=a.url?.startsWith('https://'),s=a.ser.length>1?'Toutes les histoires':a.ser[0];return`<li>${ok?`<a href="${esc(a.url+(a.plat==='youtube'?'?sub_confirmation=1':''))}">`:''}${PL[a.plat]&&ok?`<svg aria-hidden="true"><use href="#l-${a.plat}"/></svg>`:''}<b>${esc(a.name)}</b><small>${s?esc(s)+' sur ':''}${esc(PL[a.plat]||a.plat)}</small>${ok?'</a>':''}`}).join('');
  suivre();
  cal();
