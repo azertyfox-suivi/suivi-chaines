@@ -387,9 +387,9 @@ $('vues').onclick=e=>{const b=e.target.closest('[data-v]');if(b){vue=b.dataset.v
 /* chargé à part : le tableau de bord n'attend jamais ce fichier. Trois essais en cas de coupure. */
 let HI=null,hko=false;
 function lireHistoire(n=1){const s=document.createElement('script');s.src='histoire.js'+(n>1?'?essai='+n:'');const rate=()=>{s.remove();if(HI)return;if(n<3)setTimeout(()=>lireHistoire(n+1),1000*n);else{hko=true;if(M)histoire()}};const tard=setTimeout(rate,4000);s.onerror=()=>{clearTimeout(tard);rate()};s.onload=()=>{clearTimeout(tard);HI=window.HISTOIRE||null;if(!HI)return rate();if(M)render()};document.head.append(s)}
-/* BD : bd/liste.js dit quels épisodes ont leurs planches. Les images de la page restent les croquis. Sur téléphone, une case par ligne. */
+/* BD : bd/liste.js dit quels épisodes ont leurs planches. Les images de la page restent les croquis, et le bouton n'apparaît qu'une fois la vidéo sortie. Sur téléphone, une case par ligne. */
 function lireBD(){const s=document.createElement('script');s.src='bd/liste.js?j='+day(new Date);s.onload=()=>{if(M)render()};s.onerror=()=>s.remove();document.head.append(s)}
-const aBD=n=>window.BD?.p[n]||0;
+const aBD=n=>HE[n-1]?.st==='sent'&&window.BD?.p[n]||0; /* la BD sort en même temps que la vidéo, jamais avant */
 const planches=e=>`<div class="pls">${[...Array(aBD(e.n))].map((_,i)=>{const u=`bd/${e.n}-${i+1}`;return`<picture class="pl"><source media="(max-width:720px)" srcset="${u}t.webp?v=${BD.v}"><img src="${u}.webp?v=${BD.v}" alt="BD de l'épisode ${e.n}, ${esc(e.t)}, page ${i+1} sur ${aBD(e.n)}"></picture>`}).join('')}</div>`;
 let hl=1,hmax=100,hvu='';
 function etats(){const R={};for(const p of M.posts){const m=p.key.match(/^fox-(\d+)$/);if(m)(R[+m[1]]??=[]).push(p)}
