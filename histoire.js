@@ -253,10 +253,10 @@ La Main|La nuit, elle descend du ciel et déplace les maisons.|
 Le Plan|Son bureau n'est pas indiqué.|G
 Le Tunnel|Dix voitures entrent, onze ressortent.||1
 SCP-096, « L'Homme timide »|Ne jamais voir son visage. Fox lui tourne le dos.|
-Le Concierge|Il appelle Fox « le petit du fond ».|R
-La Salle d'observation|On le regardait depuis des années.|E
+Le Concierge|Il appelle Fox « le petit du fond », et parle tout bas de la Direction.|R
+La Salle d'observation|On le regardait depuis des années. Les notes sont signées : C.|E
 Les Passants|On ne les voit que de dos. Même de face.|
-Le Verrou|Il est à l'extérieur. C'était une cellule.|N
+Le Verrou|Il est à l'extérieur. Une cellule, sur ordre de la Direction.|N
 Le Portail|Au milieu du couloir. Il le traverse.|
 La Cabane|Ni bureau, ni dossiers. Une nuit, on frappe à la porte : il part enquêter.|
 Le Pêcheur|Enquête au lac : des téléphones qui sonnent, avant leur époque.|
@@ -280,7 +280,7 @@ SCP-087, La Cage d'escalier|Tout en bas, un enfant fredonne la berceuse.|
 Le Reflet en avance|Il bouge une seconde avant lui.|
 La Tache d'encre|Il recopiait tout, avec sa propre encre.|I
 Le Pardon|Fox lui raconte son histoire à son tour.|E
-La Boîte à musique|Il manque la dernière note.|
+La Boîte à musique|Les deux renards connaissent l'air. Aucun ne sait d'où.|
 Le Jardinier|Il a préparé un pot à la taille de Fox.|
 Le Blanc|Ce n'est pas un monstre. C'est l'oubli.|R
 Dossier d'agent|Le premier dossier d'un spectateur.|
@@ -290,7 +290,7 @@ Le Courrier|Une enveloppe ancienne, écriture d'enfant.|L
 La Standardiste|Débranchée depuis des années, elle passe encore des appels.|
 L'Écran|Derrière la lumière, il y a vous.|E
 SCP-052, Train voyageant dans le temps|À la fenêtre, Fox se voit lui-même.|
-La Marge|Quelqu'un a écrit au crayon.|C
+La Marge|« J'ai peur. Continue. » L'écriture de C., mais enfant.|C
 Dossier d'agent|Un spectateur trouve la solution.||1
 Le Trousseau|La treizième clé ouvre un souvenir.|
 Le Marque-page|Une plume dessinée, dans le dossier un.|T
@@ -300,7 +300,7 @@ La Page cornée|Relue des centaines de fois.|E
 La Faute|La même partout. Un seul auteur, tout petit.|U
 SCP-999, Le Monstre chatouilleur|Le seul épisode où Fox rit.|
 La Première Lectrice|Dans un grenier, elle ouvre la malle.|R
-Le Sac|Des rayons entiers partent à la poubelle.|
+Le Sac|Des rayons entiers à la poubelle. Ordre de la directrice.|
 La Lanterne|Elle éclairait le chemin de quelqu'un.|C
 L'Œil à la fenêtre|Le géant cherche son enfant.|
 La Ville Vide|Des millions de fenêtres, une seule allumée.|
@@ -309,15 +309,15 @@ Celui qui s'approche|Il voulait rendre une page.|M|1
 Le Doudou|Il revient, même quand on le jette.|
 Le Carrefour|Cinq mondes s'éteignent, et font la queue.|
 Le Dernier Hiver|L'Invité redescend aider Fox.|
-La Veilleuse|La berceuse était celle d'une mère.|I
+La Veilleuse|L'enfant de la neuf avait inventé deux renards, pas un.|I
 Le Gardien du phare|Il éteint la lumière, exprès.|
 L'Écho|Il a gardé la voix d'une petite fille.|L
 La Classe|L'appel de tous ceux qui restent.|
 Le Souffleur|Cette fin-là, il ne la connaît pas.|
-L'Adieu|Les rayons sont presque vides.|
+L'Adieu|La directrice passe. Elle fredonne la berceuse. Fox comprend.|
 Le Locataire|Elle jette les pages. Elle ne voit pas Fox.|L
 La Dernière Page|De l'encre pour une seule lettre.|
-Camille|Elle lit la première page. « Dossier numéro zéro. Résolu. »|E|1`.split('\n').map(x=>x.split('|'));
+Camille|La directrice se souvient de ses deux renards. « Dossier numéro zéro. Résolu. »|E|1`.split('\n').map(x=>x.split('|'));
 const Z=[[1,7,'Qui suis-je ?','Fox raconte des dossiers. Quelqu\'un lui écrit, lettre après lettre.','AZERTY FOX',''],
 [8,14,'Pourquoi je m\'efface ?','Il perd un morceau de lui à chaque enquête. Il n\'existe que si on le raconte.','RACONTE',''],
 [15,23,'Le Shadow Fox prend sa place','Fox a disparu pendant toute la saison. Son double noir s\'assoit dans sa chaise.','CHAM<span>BRE</span>','nuit'],
@@ -475,6 +475,7 @@ B(){r(0,0,160,110,'#0d2233',0);K='#f6f2e9';BG='#0d2233';for(let i=0;i<12;i++)e(r
 const Q=(f,a,c)=>(x,y,s)=>f((u,v)=>[x+u*s,y+v*s],s,x,y);
 const pm=(c,L)=>L.map(([a,b2])=>c(a,b2));
 Object.assign(IT,{
+nar:[102,Q((c,s,x,y)=>{const V='#2f7a45',N='#0c0d10';p(pm(c,[[-9,0],[-10,-32],[10,-32],[9,0],[2,0],[0,-24],[-2,0]]),'#225c34',1,N);p(pm(c,[[-13,-26],[-14,-50],[-6,-56],[6,-56],[14,-50],[13,-26]]),V,1.1,N);p(pm(c,[[-5,-56],[5,-56],[0,-36]]),'#fff',.6,N);p(pm(c,[[-1.6,-55],[1.6,-55],[2,-44],[0,-40],[-2,-44]]),'#c0231f',.5,N);l(pm(c,[[12,-50],[21,-42],[27,-46]]),5*s,V);l(pm(c,[[-12,-50],[-20,-40],[-16,-36]]),5*s,V);p(pm(c,[[-27,-44],[-18,-41],[-9,-44],[-9,-34],[-18,-31],[-27,-34]]),'#fbf3dc',.9,N);l(pm(c,[[-18,-41],[-18,-31]]),.7,N);e(x,y-64*s,7.5*s,9*s,'#f1e6d0',1,N);e(x-3*s,y-66*s,1*s,1.2*s,'#111',0);e(x+3.2*s,y-66*s,2.8*s,2.8*s,'#cfefff',1,'#d8b04a');e(x+3.2*s,y-66*s,1*s,1.2*s,'#111',0);b(pm(c,[[0,-61],[-4,-62.5],[-8,-59],[-3,-58],[0,-59.5],[3,-58],[8,-59],[4,-62.5]]),'#4a3a2c',.5,N);p(pm(c,[[-7,-72],[-8,-92],[8,-92],[7,-72]]),V,1,N);e(x,y-72*s,13*s,2.4*s,V,1,N);l(pm(c,[[28,0],[28,-56]]),2.2,'#d8b04a');o+=`<circle cx="${x+28*s}" cy="${y-67*s}" r="${19*s}" fill="#9fe8ff" opacity=".3"/>`;e(x+28*s,y-67*s,11*s,11*s,'#2c6fa8',1.4,'#dff8ff');b(pm(c,[[20,-70],[26,-75],[29,-69],[24,-65]]),'#4f9a53',.4,N);b(pm(c,[[29,-64],[36,-68],[36,-61],[31,-59]]),'#4f9a53',.4,N);e(x+27.5*s,y-45*s,2.6*s,2.6*s,'#f1e6d0',.7,N)})],
 tnv:[50,(x,y,s)=>{e(x,y,42*s,42*s,'#3a2f38',1.6,'#0c0d10');for(let i=0;i<10;i++)e(x+Math.cos(i*.628)*38*s,y+Math.sin(i*.628)*38*s,1.5*s,1.5*s,'#777c85',.5,'#0c0d10');e(x,y,33*s,33*s,'#1c0b38',1.2,'#0c0d10');e(x,y,28*s,28*s,null,2.2,'#5b2bc4');e(x,y,24*s,24*s,null,2.6,'#a04bff');e(x,y,20*s,20*s,'#000',2,'#ffb8f8');l([[x-38*s,y+7*s],[x-22*s,y+4*s]],2.2,'#e58cff');l([[x+22*s,y-3*s],[x+38*s,y-7*s]],2.2,'#e58cff')}],
 Fv:[102,(x,y,s)=>{const k=o;o='';F(x,y,.9*s,'s');o=k+o.replaceAll('#8d93a0','#b07cff').replaceAll(NOIR,'#150a2b').replaceAll('"#fff"','"#150a2b"');const q=.9*s;for(const a of[-5,5]){e(x+a*q,y-51*q,2.9*q,2.9*q,'#000',1.5,'#e9b0ff')}for(const[a,z]of[[-10,58],[10,60],[-3,56],[-11,47],[11,48],[2,43],[-4,33],[-11,30],[12,31],[-5,15],[4,18],[18,24]])e(x+a*q,y-z*q,.6,.6,'#fff',0);e(x+5*q,y-34*q,1.5*q,1.9*q,RX,0);e(x+3.6*q,y-30*q,1.2*q,1.2*q,'#3fd0d8',0)}],
 tvl:[50,(x,y,s)=>{e(x,y,42*s,42*s,'#3a2f38',1.6,'#0c0d10');for(let i=0;i<10;i++)e(x+Math.cos(i*.628)*38*s,y+Math.sin(i*.628)*38*s,1.5*s,1.5*s,'#777c85',.5,'#0c0d10');e(x,y,33*s,33*s,'#1b1150',1.2,'#0c0d10');b([[x-31*s,y+9*s],[x-18*s,y-6*s],[x-2*s,y-5*s],[x+14*s,y-20*s],[x+28*s,y-16*s],[x+20*s,y-3*s],[x+4*s,y+6*s],[x-10*s,y+20*s],[x-25*s,y+20*s]],'#7a3fd0',0);b([[x-24*s,y+11*s],[x-10*s,y],[x+4*s,y-3*s],[x+20*s,y-15*s],[x+14*s,y-4*s],[x-2*s,y+5*s],[x-14*s,y+14*s]],'#ff9ad0',0);for(let i=0;i<26;i++){const a=rnd()*6.283,q=Math.sqrt(rnd())*30*s;e(x+Math.cos(a)*q,y+Math.sin(a)*q,.7,.7,i%3?'#fff':YL,0)}}],
@@ -798,7 +799,7 @@ Le Chapeau du maire|Celui qui le porte fait des promesses.|r cpu@84,60 H@84 "Je_
 L'Escalier de l'architecte|Il ne monte nulle part. On y a retrouvé des gens.|v esc@84 H@110,36,.4 F@36|Œuvre d'art|
 Recoller|Il lui manque encore un poil, derrière l'oreille. C'est moi.|b F@60 S@104 =?@78,40|Histoire principale|
 Le Monde sans mensonge|Les anniversaires y sont très courts.|h gat@84 H@50 C@120 "C'est_moche"@66,24|Autre dimension|
-Le Bourdonnement de la vallée|Un habitant sur deux l'entend. Les autres le chantent.|v =mmmm@84,40 H@50 C@84 V@116|Son et signal|
+Le Narrateur|Il demande votre nom. Ensuite, tout ce qu'il dit vous arrive.|n nar@104 F@34,103,.85|Personne étrange|
 La Correspondante|Ils s'écrivent la nuit, en dormant. Ils ne se sont jamais vus. Ils habitent le même palier.|c H@44 C@116 car@80,50 coe@80,30,.5|Rêve|1
 Le Courant d'air|Il a une adresse, et reçoit du courrier.|c car@84,50 =fff@110,40 F@44|Phénomène|
 Backrooms : l'homme du papier peint|Il a le même motif que le mur. On ne le voit que s'il cligne des yeux.|x hpp@112 F@44|Backrooms|
@@ -1455,6 +1456,20 @@ Dans le silence, au bout du couloir, quelqu'un a continué à le faire. Avec la 
 J'ai couru. J'ai foncé dans un mur. Et je me suis réveillé derrière mon bureau.
 J'ai cru que j'avais rêvé. Mais ce matin, mes chaussures étaient encore mouillées.
 Alors regardez bien où vous mettez les pieds. Et si un jour les néons se taisent, courez. Vous feriez quoi, vous, tout seul là-bas ? Dossier non résolu.`,
+355:`Si un inconnu vous demande votre nom cette nuit, surtout, ne répondez pas. Moi, j'ai répondu.
+Dans le dossier trois cent cinquante-cinq, il y avait six disparus. Tous étaient entrés dans la même bibliothèque.
+De dehors, elle est minuscule. On dirait une petite maison. J'ai poussé la porte. À l'intérieur, je n'ai pas vu le bout. Ni le plafond.
+Des livres, partout. Sur chacun, un nom. Léa. Marcel. Inconnu. Ils n'étaient pas six. Ils étaient des milliers.
+Et là, un grand monsieur. Costume vert, monocle, un livre vide à la main. Et une canne, avec une boule de verre au bout.
+Il m'a demandé : « Comment je t'appelle ? » J'ai dit : « Fox. L'inspecteur Fox. » Mon nom s'est écrit tout seul dans le livre.
+« Fox lève la main. » Ma main s'est levée. Ce n'était pas moi. « Fox est dans une forêt. » Et j'étais dans une forêt. « Un monstre est derrière lui. » Je l'entendais respirer. Je ne pouvais pas me retourner.
+Après, une montagne. Mes jambes avançaient vers le vide. Puis tout en haut du ciel. Un ciel en verre. Et derrière, un œil géant qui me regardait.
+« Il tombe. » En bas, j'ai vu une toute petite Terre, et des gens partout. Chacun coincé dans son histoire.
+Il voulait juste me faire peur. Il a dit : « Fox revient. » Mais il a oublié de dire où. Il a levé la tête. Trop tard. Je lui suis tombé dessus.
+La canne a roulé sur le tapis. La boule brillait encore. Je l'ai ramassée, et j'ai regardé dedans. Ils étaient tous là. Moi aussi, j'étais là-dedans.
+Sans sa canne, il s'est effacé. Et sur tous les livres, les noms se sont effacés avec lui.
+La boule est sur mon bureau, maintenant. Ils sont encore dedans. Pour les faire sortir, il me faut leurs noms. Et ils les ont oubliés.
+Alors écrivez-moi des prénoms. Le vôtre, celui d'un ami, n'importe lequel. Un seul suffira peut-être. Dossier non résolu.`,
 488:`Une planète a disparu mardi, à vingt-deux heures quatre. Sur la dernière photo, on voit des dents.
 Dans le dossier quatre cent quatre-vingt-huit, il y a une carte du ciel. Quelqu'un y a barré des mondes, un par un. Comme sur un menu.
 Observatoire de Valombre. L'astronome comptait les planètes chaque nuit. Chaque nuit, il en manquait une.
